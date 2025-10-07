@@ -2,8 +2,8 @@ import React from 'react';
 
 const Footer = () => {
   return (
-    <footer className="footer sm:footer-horizontal bg-base-300 text-neutral-content items-center p-4">
-      <aside className="grid-flow-col items-center">
+    <footer className="flex justify-between max-sm:flex-col gap-5 bg-base-300 text-neutral-content items-center py-8 px-[5%]">
+      <aside className="flex items-center gap-4 max-sm:justify-center">
         <svg
           width="36"
           height="36"
@@ -17,7 +17,7 @@ const Footer = () => {
         </svg>
         <p>Copyright © {new Date().getFullYear()} - All right reserved</p>
       </aside>
-      <nav className="grid-flow-col gap-4 md:place-self-center md:justify-self-end">
+      <nav className="flex gap-4 justify-self-end">
         <a>
           <svg
             xmlns="http://www.w3.org/2000/svg"

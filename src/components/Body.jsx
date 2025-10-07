@@ -7,7 +7,9 @@ const Body = () => {
   return (
     <div className='flex flex-col justify-between min-h-screen'>
       <NavBar />
-      <Outlet />
+      <div className='flex-1'>
+        <Outlet />
+      </div>
       <Footer />
     </div>
   );
