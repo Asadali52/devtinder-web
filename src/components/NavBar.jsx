@@ -5,13 +5,6 @@ import { useNavigate } from 'react-router-dom';
 const NavBar = () => {
 
   const user = useSelector(store => store.user);
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    if (!user) {
-      navigate('/signup')
-    }
-  }, [user])
 
   return (
     <div className="flex justify-between items-center bg-base-300 shadow-sm px-[5%]">

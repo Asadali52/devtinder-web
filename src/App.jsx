@@ -7,11 +7,13 @@ import { Provider } from 'react-redux';
 import appStore from './utils/appStore';
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Body from './components/Body';
+import { Toaster } from 'react-hot-toast';
 
 function App() {
 
   return (
     <Provider store={appStore}>
+      <Toaster position='top-right' />
       <BrowserRouter basename='/'>
         <Routes>
           <Route path="/" element={<Body />}>

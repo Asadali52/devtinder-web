@@ -3,7 +3,8 @@ import axios from 'axios';
 import { API_BASE_URL } from '../constants';
 import { useDispatch } from 'react-redux';
 import { addUser } from '../utils/UserSlice';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import toast from 'react-hot-toast';
 
 const Login = () => {
 
@@ -33,6 +34,7 @@ const Login = () => {
 
       dispatch(addUser(res.data));
       navigate("/")
+      toast.success('Login Successfully!')
 
     } catch (err) {
       console.error(err);
@@ -75,16 +77,19 @@ const Login = () => {
           />
         </div>
 
-        <button
-          onClick={handleLogin}
-          disabled={loading}
-          className={`w-full cursor-pointer rounded-md text-center p-3 mt-3 font-bold ${loading
-            ? 'bg-gray-400 text-white cursor-not-allowed'
-            : 'bg-white text-black hover:bg-gray-100'
-            }`}
-        >
-          {loading ? 'Logging in...' : 'Login'}
-        </button>
+        <div>
+          <button
+            onClick={handleLogin}
+            disabled={loading}
+            className={`w-full cursor-pointer rounded-md text-center p-3 mt-3 font-bold ${loading
+              ? 'bg-gray-400 text-white cursor-not-allowed'
+              : 'bg-white text-black hover:bg-gray-100'
+              }`}
+          >
+            {loading ? 'Logging in...' : 'Login'}
+          </button>
+          <p className='text-sm text-center mt-1'>Dont have account ? <Link className='font-bold' to="/signup">Signup</Link></p>
+        </div>
 
       </div>
     </div>

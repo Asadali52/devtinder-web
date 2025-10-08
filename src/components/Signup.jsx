@@ -13,7 +13,6 @@ const Signup = () => {
   const [firstName, setFirstName] = useState('');
 
   const handleSignup = async () => {
-
     if (!emailId || !firstName || !lastName || !password) {
       setError('All fields are required!')
     }
@@ -25,8 +24,8 @@ const Signup = () => {
         emailId,
         password
       }, { withCredentials: true })
-      console.log("🚀 ~ handleSignup ~ res:", res)
       navigate("/login")
+      
     } catch (err) {
       console.error("something went wrong", err)
     }
