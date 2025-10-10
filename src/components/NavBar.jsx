@@ -1,27 +1,12 @@
-import axios from 'axios';
 import React from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { API_BASE_URL } from '../constants';
-import toast from 'react-hot-toast';
-import { removeUser } from '../utils/authSlice';
+import useAuthHook from '../hooks/useAuthHook';
 
 const NavBar = () => {
   const user = useSelector((store) => store.user);
   const navigate = useNavigate();
-  const dispatch = useDispatch();
-
-  const handleLogout = async () => {
-    try {
-      const res = await axios.post(`${API_BASE_URL}/logout`, {}, { withCredentials: true });
-      toast.success(res.data);
-      dispatch(removeUser());
-      navigate("/login");
-    } catch (err) {
-      console.error("Logout error:", err);
-      toast.error("Logout failed");
-    }
-  };
+  const { handleLogout } = useAuthHook();
 
   return (
     <div className="flex justify-between items-center bg-base-300 shadow-sm px-[5%]">

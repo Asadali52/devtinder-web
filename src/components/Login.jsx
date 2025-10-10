@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import useLoginHook from '../hooks/useLoginHook';
+import useAuthHook from '../hooks/useAuthHook';
 
 const Login = () => {
 
@@ -12,7 +12,7 @@ const Login = () => {
     password,
     setPassword,
     handleLogin,
-  } = useLoginHook()
+  } = useAuthHook()
 
   return (
     <div className='px-[5%] flex justify-center items-center h-[calc(100vh-140px)]'>
