@@ -5,6 +5,7 @@ import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { API_BASE_URL } from '../constants';
 import { addUser, removeUser } from '../utils/authSlice';
+import { removeFeed } from '../utils/feedSlice';
 
 const useAuthHook = () => {
     const navigate = useNavigate();
@@ -80,6 +81,7 @@ const useAuthHook = () => {
             const res = await axios.post(`${API_BASE_URL}/logout`, {}, { withCredentials: true });
             toast.success(res.data);
             dispatch(removeUser());
+            dispatch(removeFeed());
             navigate("/login");
         } catch (err) {
             console.error("Logout error:", err);

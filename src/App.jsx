@@ -8,6 +8,7 @@ import appStore from './utils/appStore';
 import Body from './components/Body';
 import { Toaster } from 'react-hot-toast';
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import ProtectedRoute from './components/ProtectedRoute';
 
 function App() {
 
@@ -17,10 +18,18 @@ function App() {
       <BrowserRouter basename='/'>
         <Routes>
           <Route path="/" element={<Body />}>
-            <Route path='/' element={<Feed />} />
+            <Route path='/' element={
+              <ProtectedRoute>
+                <Feed />
+              </ProtectedRoute>
+            } />
             <Route path='/login' element={<Login />} />
             <Route path='/signup' element={<Signup />} />
-            <Route path='/profile' element={<Profile />} />
+            <Route path='/profile' element={
+              <ProtectedRoute>
+                <Profile />
+              </ProtectedRoute>
+            } />
           </Route>
         </Routes>
       </BrowserRouter>
