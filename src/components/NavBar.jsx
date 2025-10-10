@@ -9,7 +9,7 @@ const NavBar = () => {
   const { handleLogout } = useAuthHook();
 
   return (
-    <div className="flex justify-between items-center bg-base-300 shadow-sm px-[5%] sticky top-0 z-[1000]">
+    <div className="flex justify-between items-center bg-base-300 shadow px-[5%] sticky top-0 z-[1000] shadow-white">
       <p onClick={() => navigate("/")} className="font-bold text-xl cursor-pointer py-5">
         DevTinder
       </p>
@@ -17,8 +17,6 @@ const NavBar = () => {
       <div className="hidden md:flex gap-8 text-sm font-medium">
         <p onClick={() => navigate("/")} className="cursor-pointer hover:text-primary transition">Home</p>
         <p onClick={() => navigate("/profile")} className="cursor-pointer hover:text-primary transition">Profile</p>
-        <p onClick={() => navigate("/requests")} className="cursor-pointer hover:text-primary transition">Requests</p>
-        <p onClick={() => navigate("/messages")} className="cursor-pointer hover:text-primary transition">Messages</p>
       </div>
 
       {user ? (
@@ -27,8 +25,8 @@ const NavBar = () => {
             <div tabIndex={0} role="button">
               <img
                 alt={user.firstName || "User"}
-                src={user.photoUrl || "/default-avatar.png"}
-                className="h-8 w-8 rounded-full border cursor-pointer"
+                src={user.photoUrl}
+                className="h-8 w-8 rounded-full object-cover border cursor-pointer"
               />
             </div>
             <ul

@@ -13,7 +13,6 @@ const Body = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const userData = useSelector(store => store.user)
-
   const fetchUser = async () => {
     if (userData) return;
     try {
@@ -22,13 +21,12 @@ const Body = () => {
     } catch (err) {
       navigate('/login')
       toast.error("Please Login!")
-      // console.error('something went wrong', err)
     }
   }
 
   useEffect(() => {
     fetchUser();
-  }, [navigate])
+  }, [])
 
   return (
     <div className='flex flex-col justify-between min-h-screen'>

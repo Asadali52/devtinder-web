@@ -30,7 +30,7 @@ const Feed = () => {
           <p>Loading....</p>
         ) : (
           feed.map((user) => (
-            <UserCard user={user} />
+            <UserCard key={user._id} user={user} />
           ))
         )}
       </div>
