@@ -13,7 +13,7 @@ function App() {
 
   return (
     <Provider store={appStore}>
-      <Toaster position='top-right' />
+      <Toaster position='top-center' />
       <BrowserRouter basename='/'>
         <Routes>
           <Route path="/" element={<Body />}>
