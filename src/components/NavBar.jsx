@@ -9,7 +9,7 @@ const NavBar = () => {
   const { handleLogout } = useAuthHook();
 
   return (
-    <div className="flex justify-between items-center bg-base-300 shadow-sm px-[5%]">
+    <div className="flex justify-between items-center bg-base-300 shadow-sm px-[5%] sticky top-0 z-[1000]">
       <p onClick={() => navigate("/")} className="font-bold text-xl cursor-pointer py-5">
         DevTinder
       </p>

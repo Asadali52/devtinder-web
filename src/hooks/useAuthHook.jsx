@@ -39,7 +39,7 @@ const useAuthHook = () => {
             toast.success('Login successful!');
             navigate('/');
         } catch (err) {
-            const msg = err.response?.data?.message || 'Invalid email or password.';
+            const msg = err.response?.data?.error;
             setError(msg);
             toast.error(msg);
         } finally {

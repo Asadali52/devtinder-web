@@ -20,7 +20,7 @@ const Login = () => {
         <p className='text-center font-bold text-4xl'>Login</p>
 
         {error && (
-          <p className='text-red-500 text-center bg-red-100 p-2 rounded-md text-sm'>
+          <p className='text-red-500 border-2 border-red-500 text-center bg-red-100 p-2 rounded-md text-sm'>
             {error}
           </p>
         )}
