@@ -25,7 +25,7 @@ const Feed = () => {
 
   return (
     <div className='px-[5%] py-5'>
-      <div className='grid grid-cols-4 gap-4'>
+      <div className='grid grid-cols-4 max-[1100px]:grid-cols-3 max-[800px]:grid-cols-2 max-[600px]:grid-cols-1 gap-4'>
         {!feed ? (
           <p>Loading....</p>
         ) : (

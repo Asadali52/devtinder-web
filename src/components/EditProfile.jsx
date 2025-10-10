@@ -1,52 +1,25 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import UserCard from './UserCard';
-import axios from 'axios';
-import { API_BASE_URL } from '../constants';
-import { useDispatch } from 'react-redux';
-import { addUser } from '../utils/authSlice';
-import toast from 'react-hot-toast';
+import useProfileHook from '../hooks/useProfileHook';
 
-const EditProfile = ({ user }) => {
+const EditProfile = ({user}) => {
 
-  const dispatch = useDispatch();
-  const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [about, setAbout] = useState(user.about);
-  const [emailId, setEmailId] = useState(user.emailId);
-  const [lastName, setLasrName] = useState(user.lastName);
-  const [photoUrl, setPhotoUrl] = useState(user.photoUrl);
-  const [firstName, setFirstName] = useState(user.firstName);
-  const [isChanged, setIsChanged] = useState(false);
-
-  useEffect(() => {
-    if (
-      firstName !== user.firstName ||
-      lastName !== user.lastName ||
-      about !== user.about ||
-      photoUrl !== user.photoUrl ||
-      emailId !== user.emailId
-    ) {
-      setIsChanged(true);
-    } else {
-      setIsChanged(false);
-    }
-  }, [firstName, lastName, about, emailId, photoUrl])
-
-  const updateProfile = async () => {
-    setLoading(true);
-    try {
-      const res = await axios.patch(`${API_BASE_URL}/profile/edit`, {
-        firstName, lastName, emailId, about, photoUrl
-      }, { withCredentials: true })
-      dispatch(addUser(res.data.data))
-      toast.success(res.data.message)
-    } catch (err) {
-      setError('error');
-      toast.error("Something went wrong!")
-    } finally {
-      setLoading(false);
-    }
-  }
+  const {
+    error,
+    about,
+    loading,
+    setAbout,
+    firstName,
+    lastName,
+    isChanged,
+    emailId,
+    setEmailId,
+    photoUrl,
+    setPhotoUrl,
+    setLastName,
+    setFirstName,
+    handleUpdateProfile,
+  } = useProfileHook();
 
   return (
     <div className='px-[5%] flex justify-center gap-10'>
@@ -74,7 +47,7 @@ const EditProfile = ({ user }) => {
           <input
             type='text'
             value={lastName}
-            onChange={(e) => setLasrName(e.target.value)}
+            onChange={(e) => setLastName(e.target.value)}
             placeholder='Enter Last Name'
             className='w-full mt-1 p-3 outline-0 border text-sm rounded-md'
           />
@@ -113,7 +86,7 @@ const EditProfile = ({ user }) => {
         <div>
           <button
             disabled={!isChanged || loading}
-            onClick={updateProfile}
+            onClick={handleUpdateProfile}
             className={`w-full rounded-md text-center p-3 mt-3 font-bold
             ${loading || !isChanged ? 'bg-gray-400 text-white cursor-not-allowed' : 'bg-white text-black hover:bg-gray-100'}`}
           >

@@ -3,11 +3,11 @@ import axios from 'axios';
 import Footer from './Footer';
 import NavBar from './NavBar';
 import toast from 'react-hot-toast';
-import { useDispatch, useSelector } from 'react-redux';
 import { Outlet } from 'react-router-dom';
 import { API_BASE_URL } from '../constants';
 import { addUser } from '../utils/authSlice';
 import { useNavigate } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
 
 const Body = () => {
   const dispatch = useDispatch();
