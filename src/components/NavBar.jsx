@@ -16,7 +16,7 @@ const NavBar = () => {
 
       <div className="hidden md:flex gap-8 text-sm font-medium">
         <p onClick={() => navigate("/")} className="cursor-pointer hover:text-primary transition">Home</p>
-        <p onClick={() => navigate("/explore")} className="cursor-pointer hover:text-primary transition">Explore</p>
+        <p onClick={() => navigate("/profile")} className="cursor-pointer hover:text-primary transition">Profile</p>
         <p onClick={() => navigate("/requests")} className="cursor-pointer hover:text-primary transition">Requests</p>
         <p onClick={() => navigate("/messages")} className="cursor-pointer hover:text-primary transition">Messages</p>
       </div>
