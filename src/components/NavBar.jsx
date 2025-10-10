@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { API_BASE_URL } from '../constants';
 import toast from 'react-hot-toast';
-import { removeUser } from '../utils/UserSlice';
+import { removeUser } from '../utils/authSlice';
 
 const NavBar = () => {
   const user = useSelector((store) => store.user);

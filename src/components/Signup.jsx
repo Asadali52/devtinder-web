@@ -1,35 +1,21 @@
-import axios from 'axios';
-import React, { useState } from 'react';
-import { API_BASE_URL } from '../constants';
-import { Link, useNavigate } from 'react-router-dom';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import useSignupHook from '../hooks/useSignupHook';
 
 const Signup = () => {
 
-  const navigate = useNavigate();
-  const [error, setError] = useState('');
-  const [emailId, setEmailId] = useState('');
-  const [password, setPassword] = useState('');
-  const [lastName, setLastName] = useState('');
-  const [firstName, setFirstName] = useState('');
-
-  const handleSignup = async () => {
-    if (!emailId || !firstName || !lastName || !password) {
-      setError('All fields are required!')
-    }
-
-    try {
-      const res = await axios.post(API_BASE_URL + '/signup', {
-        firstName,
-        lastName,
-        emailId,
-        password
-      }, { withCredentials: true })
-      navigate("/login")
-      
-    } catch (err) {
-      console.error("something went wrong", err)
-    }
-  }
+  const {
+    error,
+    emailId,
+    password,
+    lastName,
+    firstName,
+    setEmailId,
+    setFirstName,
+    setLastName,
+    setPassword,
+    handleSignup
+  } = useSignupHook();
 
   return (
     <div className='px-[5%] flex justify-center items-center h-[calc(100vh-140px)]'>

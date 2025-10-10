@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-const userSlice = createSlice({
+const authSlice = createSlice({
     name: 'user',
     initialState: null,
     reducers: {
@@ -13,6 +13,6 @@ const userSlice = createSlice({
     }
 });
 
-export const { addUser, removeUser } = userSlice.actions;
+export const { addUser, removeUser } = authSlice.actions;
 
-export default userSlice.reducer;
+export default authSlice.reducer;

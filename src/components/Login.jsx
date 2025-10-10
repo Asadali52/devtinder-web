@@ -1,49 +1,18 @@
-import React, { useState } from 'react';
-import axios from 'axios';
-import { API_BASE_URL } from '../constants';
-import { useDispatch } from 'react-redux';
-import { addUser } from '../utils/UserSlice';
-import { Link, useNavigate } from 'react-router-dom';
-import toast from 'react-hot-toast';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import useLoginHook from '../hooks/useLoginHook';
 
 const Login = () => {
 
-  const [emailId, setEmailId] = useState('asad@example.com');
-  const [password, setPassword] = useState('Abc@1234');
-  const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
-
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
-
-  const handleLogin = async () => {
-
-    if (!emailId || !password) {
-      setError('Please enter both email and password.')
-      return;
-    }
-
-    setError('');
-    setLoading(true);
-
-    try {
-      const res = await axios.post(`${API_BASE_URL}/login`, {
-        emailId,
-        password
-      }, { withCredentials: true });
-
-      dispatch(addUser(res.data));
-      navigate("/")
-      toast.success('Login Successfully!')
-
-    } catch (err) {
-      console.error(err);
-      setError(err.response.data?.message || 'Invalid email or password.');
-
-    } finally {
-      setLoading(false);
-    }
-  }
+  const {
+    error,
+    loading,
+    emailId,
+    setEmailId,
+    password,
+    setPassword,
+    handleLogin,
+  } = useLoginHook()
 
   return (
     <div className='px-[5%] flex justify-center items-center h-[calc(100vh-140px)]'>

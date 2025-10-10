@@ -2,10 +2,11 @@ import React, { useEffect } from 'react';
 import axios from 'axios';
 import Footer from './Footer';
 import NavBar from './NavBar';
+import toast from 'react-hot-toast';
 import { useDispatch } from 'react-redux';
 import { Outlet } from 'react-router-dom';
 import { API_BASE_URL } from '../constants';
-import { addUser } from '../utils/UserSlice';
+import { addUser } from '../utils/authSlice';
 import { useNavigate } from 'react-router-dom';
 
 const Body = () => {
@@ -18,6 +19,7 @@ const Body = () => {
       dispatch(addUser(user.data))
     } catch (err) {
       navigate('/login')
+      toast.error("Please Login!")
       console.error('something went wrong', err)
     }
   }
