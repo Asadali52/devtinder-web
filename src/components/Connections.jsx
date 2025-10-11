@@ -30,10 +30,10 @@ const Connections = () => {
       <p className='text-3xl text-center font-bold mb-5'>My Connections</p>
 
       {loading ? (
-        <p>Loaging connections...</p>
+        <p className='text-center py-10'>Loaging connections...</p>
       ) : (
         !connectionsData || connectionsData.length == 0) ? (
-        <p>No connections found</p>
+        <p className='text-center py-10 text-red-300'>No connections found</p>
       ) : (
         connectionsData.map((connection) => {
           const { _id, firstName, lastName, photoUrl, about } = connection;

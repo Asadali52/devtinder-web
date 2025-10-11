@@ -15,7 +15,7 @@ const useAuthHook = () => {
     const [loading, setLoading] = useState(false);
 
     const [emailId, setEmailId] = useState('');
-    const [password, setPassword] = useState('');
+    const [password, setPassword] = useState('Abc@1234');
     const [firstName, setFirstName] = useState('');
     const [lastName, setLastName] = useState('');
 

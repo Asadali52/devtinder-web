@@ -3,6 +3,7 @@ import React from 'react';
 import { API_BASE_URL } from '../constants';
 import { useDispatch } from 'react-redux';
 import { removeUserFromFeed } from '../utils/feedSlice';
+import toast from 'react-hot-toast';
 
 const UserCard = ({ user, className, buttons = false }) => {
   const dispatch = useDispatch();
@@ -11,6 +12,7 @@ const UserCard = ({ user, className, buttons = false }) => {
     try {
       const res = axios.post(`${API_BASE_URL}/request/send/${status}/${userId}`, {}, { withCredentials: true });
       dispatch(removeUserFromFeed(userId));
+      toast.success("Request sent!")
     } catch (err) {
       console.log(err)
     }

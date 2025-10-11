@@ -40,9 +40,9 @@ const Request = () => {
 
 
       {loading ? (
-        <p>Loading requests...</p>
+        <p className='text-center py-10'>Loading requests...</p>
       ) : !requests || requests.length === 0 ? (
-        <p>No requests found</p>
+        <p className='text-center py-10 text-red-300'>No requests found</p>
       ) : (
         requests.map((request) => {
           const { _id, firstName, lastName, photoUrl, about } = request.fromUserId;
