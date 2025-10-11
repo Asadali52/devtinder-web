@@ -17,6 +17,8 @@ const NavBar = () => {
       <div className="hidden md:flex gap-8 text-sm font-medium">
         <p onClick={() => navigate("/")} className="cursor-pointer hover:text-primary transition">Home</p>
         <p onClick={() => navigate("/profile")} className="cursor-pointer hover:text-primary transition">Profile</p>
+        <p onClick={() => navigate("/connections")} className="cursor-pointer hover:text-primary transition">Connections</p>
+        <p onClick={() => navigate("/requests")} className="cursor-pointer hover:text-primary transition">Requests</p>
       </div>
 
       {user ? (
@@ -34,6 +36,7 @@ const NavBar = () => {
               className="menu menu-sm dropdown-content bg-base-200 rounded-box z-1 w-52 p-3 shadow"
             >
               <li><a>Settings</a></li>
+              <li><a onClick={() => navigate("/connections")}>Connections</a></li>
               <li><a onClick={handleLogout}>Logout</a></li>
             </ul>
           </div>

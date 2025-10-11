@@ -9,6 +9,8 @@ import Body from './components/Body';
 import { Toaster } from 'react-hot-toast';
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import ProtectedRoute from './components/ProtectedRoute';
+import Connections from './components/Connections';
+import Requests from './components/Requests';
 
 function App() {
 
@@ -28,6 +30,16 @@ function App() {
             <Route path='/profile' element={
               <ProtectedRoute>
                 <Profile />
+              </ProtectedRoute>
+            } />
+            <Route path='/connections' element={
+              <ProtectedRoute>
+                <Connections />
+              </ProtectedRoute>
+            } />
+            <Route path='/requests' element={
+              <ProtectedRoute>
+                <Requests />
               </ProtectedRoute>
             } />
           </Route>

@@ -2,7 +2,7 @@ import React from 'react';
 import UserCard from './UserCard';
 import useProfileHook from '../hooks/useProfileHook';
 
-const EditProfile = ({user}) => {
+const EditProfile = () => {
 
   const {
     error,
@@ -96,7 +96,7 @@ const EditProfile = ({user}) => {
 
       </div>
       <UserCard
-        user={{ firstName, lastName, about, photoUrl, emailId, createdAt: user.createdAt, updatedAt: user.updatedAt }}
+        user={{ firstName, lastName, about, photoUrl, emailId }}
         className="rounded-2xl shadow shadow-white w-96"
       />
     </div>
