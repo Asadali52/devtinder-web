@@ -39,14 +39,17 @@ const Connections = () => {
           const { _id, firstName, lastName, photoUrl, about } = connection;
           console.log("🚀 ~ connection:", connection)
           return (
-            <div key={_id} className="flex bg-base-200 max-w-[600px] mx-auto w-full items-center gap-3 border border-gray-200 rounded-lg p-3 mb-3 shadow-sm">
+            <div key={_id} className="flex relative bg-base-200 max-w-[600px] mx-auto w-full items-center gap-3 border border-gray-200 rounded-lg p-3 mb-3 shadow-sm">
               <img
                 src={photoUrl}
                 alt={`${firstName || 'User'}'s avatar`}
                 className="w-30 h-30 rounded-full object-cover"
               />
               <div>
-                <p className="font-semibold text-3xl">{firstName} {lastName}</p>
+                <div className='flex gap-3 items-center'>
+                  <p className="font-semibold text-3xl">{firstName} {lastName}</p>
+                  <p className='bg-green-200 text-green-700 rounded-full text-xs px-3 py-1'>Connected</p>
+                </div>
                 <p className="text-gray-300">{about}</p>
               </div>
             </div>

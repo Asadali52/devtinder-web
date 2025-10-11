@@ -59,7 +59,10 @@ const Request = () => {
               />
               <div>
                 <div>
-                  <p className="font-semibold text-3xl">{firstName} {lastName}</p>
+                  <div className='flex gap-3 items-center'>
+                    <p className="font-semibold text-3xl">{firstName} {lastName}</p>
+                    <p className='bg-red-200 text-red-700 rounded-full text-xs px-3 py-1'>Pending</p>
+                  </div>
                   <p className="text-gray-300">{about}</p>
                 </div>
                 <div className='mt-4 flex gap-3'>

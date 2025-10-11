@@ -38,7 +38,7 @@ const useAuthHook = () => {
 
             dispatch(addUser(res.data));
             toast.success('Login successful!');
-            navigate('/');
+            navigate('/profile');
         } catch (err) {
             const msg = err.response?.data?.error;
             setError(msg);
